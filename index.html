@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dienstplan MVP</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Dienstplan 24/7</h1>
+      <p>MVP: Wunschfrei, Arzttermine, Pflichttermine, Krankmeldungen, Monatsplanung</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1) Wunschfrei / Arzttermin einreichen</h2>
+        <form id="request-form">
+          <label>
+            Mitarbeiter
+            <select id="request-employee" required></select>
+          </label>
+          <label>
+            Typ
+            <select id="request-type" required>
+              <option value="WUNSCHFREI">Wunschfrei</option>
+              <option value="ARZT">Arzttermin</option>
+            </select>
+          </label>
+          <label>
+            Datum
+            <input id="request-date" type="date" required />
+          </label>
+          <button type="submit">Einreichen</button>
+        </form>
+        <p id="request-feedback" class="feedback"></p>
+        <ul id="request-list" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>2) Pflichttermine (Teamleiter)</h2>
+        <form id="mandatory-form">
+          <label>
+            Titel
+            <input id="mandatory-title" type="text" required placeholder="z. B. Teammeeting" />
+          </label>
+          <label>
+            Start
+            <input id="mandatory-start" type="datetime-local" required />
+          </label>
+          <label>
+            Ende
+            <input id="mandatory-end" type="datetime-local" required />
+          </label>
+          <button type="submit">Pflichttermin speichern</button>
+        </form>
+        <p id="mandatory-feedback" class="feedback"></p>
+        <ul id="mandatory-list" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>3) Krankmeldung erfassen (Teamleiter)</h2>
+        <form id="sick-form">
+          <label>
+            Mitarbeiter
+            <select id="sick-employee" required></select>
+          </label>
+          <label>
+            Typ
+            <select id="sick-type" required>
+              <option value="KRANK">Krank</option>
+              <option value="GEPLANTE_OP">Geplante OP</option>
+              <option value="DAUERKRANK">Dauerkrank</option>
+            </select>
+          </label>
+          <label>
+            Von
+            <input id="sick-start" type="date" required />
+          </label>
+          <label>
+            Bis
+            <input id="sick-end" type="date" required />
+          </label>
+          <button type="submit">Krankmeldung speichern</button>
+        </form>
+        <p id="sick-feedback" class="feedback"></p>
+        <ul id="sick-list" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>4) Monatsplan erzeugen (24/7)</h2>
+        <form id="plan-form">
+          <label>
+            Monat
+            <input id="plan-month" type="month" required />
+          </label>
+          <label>
+            Mindestbesetzung pro Schicht
+            <input id="min-staff" type="number" min="1" value="2" required />
+          </label>
+          <button type="submit">Plan berechnen</button>
+        </form>
+        <p class="hint">Schichten: Früh (06-14), Spät (14-22), Nacht (22-06)</p>
+        <p id="plan-feedback" class="feedback"></p>
+        <div id="plan-output" class="table-wrap"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
