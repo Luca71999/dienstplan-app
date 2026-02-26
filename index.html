@@ -14,6 +14,37 @@
 
     <main>
       <section class="card">
+        <h2>Rolle</h2>
+        <form id="auth-form">
+          <label>
+            Ansicht
+            <select id="auth-role">
+              <option value="MITARBEITER">Mitarbeiter</option>
+              <option value="TEAMLEITER">Teamleiter</option>
+            </select>
+          </label>
+          <label id="auth-employee-label">
+            Mitarbeiterprofil
+            <select id="auth-employee"></select>
+          </label>
+        </form>
+        <form id="teamlead-login-form" class="hidden">
+          <label>
+            Benutzername
+            <input id="teamlead-username" type="text" placeholder="teamleitung" />
+          </label>
+          <label>
+            Passwort
+            <input id="teamlead-password" type="password" placeholder="password123" />
+          </label>
+          <button type="submit">Als Teamleiter anmelden</button>
+          <button id="teamlead-logout" type="button" class="secondary hidden">Abmelden</button>
+        </form>
+        <p id="teamlead-auth-feedback" class="feedback"></p>
+        <p id="role-hint" class="hint"></p>
+      </section>
+
+      <section class="card" id="request-section">
         <h2>1) Wunschfrei / Arzttermin einreichen</h2>
         <form id="request-form">
           <label>
@@ -37,8 +68,38 @@
         <ul id="request-list" class="list"></ul>
       </section>
 
-      <section class="card">
-        <h2>2) Pflichttermine (Teamleiter)</h2>
+      <section class="card teamleader-only" id="employee-section">
+        <h2>2) Mitarbeiter anlegen (Teamleiter)</h2>
+        <form id="employee-form">
+          <label>
+            Name
+            <input id="employee-name" type="text" required placeholder="z. B. Max Mustermann" />
+          </label>
+          <button type="submit">Mitarbeiter speichern</button>
+        </form>
+        <p id="employee-feedback" class="feedback"></p>
+      </section>
+
+      <section class="card teamleader-only" id="contract-section">
+        <h2>3) Vertragsstunden pro Woche (Teamleiter)</h2>
+        <form id="contract-form">
+          <label>
+            Mitarbeiter
+            <select id="contract-employee" required></select>
+          </label>
+          <label>
+            Stunden/Woche
+            <input id="contract-hours" type="number" min="1" step="0.5" required />
+          </label>
+          <button type="submit">Vertragsstunden speichern</button>
+        </form>
+        <p class="hint">Standardwert pro Mitarbeiter: 40 Stunden/Woche</p>
+        <p id="contract-feedback" class="feedback"></p>
+        <ul id="contract-list" class="list"></ul>
+      </section>
+
+      <section class="card teamleader-only" id="mandatory-section">
+        <h2>4) Pflichttermine (Teamleiter)</h2>
         <form id="mandatory-form">
           <label>
             Titel
@@ -58,8 +119,8 @@
         <ul id="mandatory-list" class="list"></ul>
       </section>
 
-      <section class="card">
-        <h2>3) Krankmeldung erfassen (Teamleiter)</h2>
+      <section class="card teamleader-only" id="sick-section">
+        <h2>5) Krankmeldung erfassen (Teamleiter)</h2>
         <form id="sick-form">
           <label>
             Mitarbeiter
@@ -87,20 +148,20 @@
         <ul id="sick-list" class="list"></ul>
       </section>
 
-      <section class="card">
-        <h2>4) Monatsplan erzeugen (24/7)</h2>
+      <section class="card teamleader-only" id="plan-section">
+        <h2>6) Monatsplan erzeugen (24/7)</h2>
         <form id="plan-form">
           <label>
             Monat
             <input id="plan-month" type="month" required />
           </label>
           <label>
-            Mindestbesetzung pro Schicht
+            Mindestbesetzung Spätdienst
             <input id="min-staff" type="number" min="1" value="2" required />
           </label>
           <button type="submit">Plan berechnen</button>
         </form>
-        <p class="hint">Schichten: Früh (06-14), Spät (14-22), Nacht (22-06)</p>
+        <p class="hint">Frühdienst und Nachtdienst sind fest auf 1 Mitarbeiter gesetzt. Spätdienst ist konfigurierbar.</p>
         <p id="plan-feedback" class="feedback"></p>
         <div id="plan-output" class="table-wrap"></div>
       </section>
